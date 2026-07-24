@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "x12probe"
+version = "0.1.0"
+description = "Find where an X12 837 claim file breaks -- structural and data-integrity checks, not claim adjudication"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["x12", "edi", "837", "healthcare", "claims", "hipaa", "data-quality"]
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+x12probe = "x12probe.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/x12probe"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 95
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Typer's documented idiom is a function call in the argument default.
+"src/x12probe/cli.py" = ["B008"]
