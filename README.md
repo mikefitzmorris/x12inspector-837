@@ -3,10 +3,8 @@
 **Find where an X12 837 claim file breaks.**
 
 Point it at a directory of 837s and it tells you, by line and byte offset,
-which files are structurally broken and where. It does not tell you whether a
-claim will be paid.
+which files are structurally broken and where. 
 
-[![ci](https://github.com/OWNER/x12probe/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/x12probe/actions/workflows/ci.yml)
 
 ```
 $ x12probe check inbox/ --quiet
@@ -65,25 +63,6 @@ the receiver cannot attribute the claim to a provider.
 
 **Amount arithmetic** — CLM02 against the sum of its service line charges
 (SV102, SV203, SV302). Claims with no service lines at all.
-
-## What it deliberately does not check
-
-This is a file integrity tool, not a claim scrubber. It has no opinion on:
-
-- whether a claim is payable, or would be denied
-- medical necessity, coverage, eligibility, or authorization
-- code validity — whether a CPT, HCPCS, ICD-10, or NDC code exists or is current
-- payer-specific edits, companion guide rules, or timely filing
-- implementation guide conformance beyond structure (situational element
-  requirements, code list membership, required loop presence)
-
-A file can pass every check here and still be rejected by the payer. It can
-also fail here and describe a perfectly reasonable claim. The two questions are
-independent, and conflating them is how integrity problems get misdiagnosed as
-billing problems for a week.
-
-If you need conformance validation against the TR3, that is a different tool
-and usually a licensed one.
 
 ## Install and use
 
